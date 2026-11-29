@@ -204,6 +204,27 @@
         </a>
 
         <nav id="exploreNav" class="studio-nav" aria-label="Studio Menu">
+          <div class="coffee-wrap" id="coffeeWrap">
+            <button id="coffeeTrigger" class="coffee-pill" type="button" aria-expanded="false" aria-controls="coffeePopover">
+              <svg aria-hidden="true"><use href="#coffeeIcon"></use></svg>
+              <span id="coffeeTriggerText">Buy a Coffee</span>
+            </button>
+            <div id="coffeePopover" class="coffee-popover" role="region" aria-labelledby="coffeePopTitle">
+              <div class="coffee-pop-head">
+                <span class="coffee-pop-kicker" id="coffeePopKicker">ALIPAY · SUPPORT SNAGGED</span>
+                <strong class="coffee-pop-title" id="coffeePopTitle">Buy the Creator a Coffee</strong>
+                <p class="coffee-pop-sub" id="coffeePopSub">Enjoying the tension? Scan via Alipay to fuel upcoming Japan &amp; Korea editions and new hosiery shaders.</p>
+              </div>
+              <figure class="coffee-qr-stage">
+                <img src="./assets/coffee-alipay.webp" alt="SNAGGED Alipay Buy Me a Coffee QR Code" width="204" height="306" decoding="async">
+              </figure>
+              <div class="coffee-pop-foot">
+                <span id="coffeePopHint">Scan with Alipay · Any amount</span>
+                <button type="button" class="coffee-pop-link" id="coffeePopoverCollab">Brand Collab →</button>
+              </div>
+            </div>
+          </div>
+
           <button id="quickShareBtn" class="round" type="button" title="Share Look &amp; Card" aria-label="Share Look &amp; Card">
             <svg aria-hidden="true"><use href="#shareIcon"></use></svg>
           </button>
@@ -577,7 +598,7 @@
             </div>
             <div class="spec-card" role="listitem">
               <strong>0 Uploads · MIT Open</strong>
-              <span>100% client-side Three.js WebGL &amp; procedural audio; inspect source on GitHub</span>
+              <span>100% client-side Three.js WebGL &amp; local audio; inspect source on GitHub</span>
             </div>
           </div>
         </header>
@@ -736,7 +757,7 @@
             </div>
             <div class="info-card">
               <h3>Open Source &amp; Upstream Inspiration</h3>
-              <p>SNAGGED is open-sourced under the <strong>MIT License</strong> at <a href="https://github.com/linghuaart/snagged" target="_blank" rel="noopener noreferrer">github.com/linghuaart/snagged</a>. The concept was inspired by <strong>play.liyue.io/filament/</strong>; every line of 3D geometry, GLSL shaders, skeletal recoil physics, UI, and procedural audio synthesis in SNAGGED was cleanly re-engineered from scratch.</p>
+              <p>SNAGGED's 3D engine &amp; UI are open-sourced under the <strong>MIT License</strong> at <a href="https://github.com/linghuaart/snagged" target="_blank" rel="noopener noreferrer">github.com/linghuaart/snagged</a>. The concept and non-commercial demo cloth audio are credited to <strong>play.liyue.io/filament/</strong>; all 3D geometry, GLSL shaders, articulated recoil physics, French garters, and localization were engineered cleanly from scratch.</p>
               <a class="btn-outline inline-btn" href="https://github.com/linghuaart/snagged" target="_blank" rel="noopener noreferrer">Inspect Source &amp; Credits on GitHub →</a>
             </div>
           </div>
@@ -760,11 +781,11 @@
             </details>
             <details>
               <summary>Does SNAGGED upload any personal data, camera feed, or screenshots?</summary>
-              <p>No. Every WebGL frame, physics step, procedural foley audio sample, and 4:5 or 9:16 PNG share card is computed 100% locally on your device with zero uploads and no login required.</p>
+              <p>No. Every WebGL frame, physics step, local cloth foley playback, and 4:5 or 9:16 PNG share card is computed 100% locally on your device with zero uploads and no login required.</p>
             </details>
             <details>
               <summary>Is SNAGGED open source, and what inspired the project?</summary>
-              <p>Yes. SNAGGED is published under the MIT License on GitHub (<a href="https://github.com/linghuaart/snagged" target="_blank" rel="noopener noreferrer">github.com/linghuaart/snagged</a>). It was conceptually inspired by play.liyue.io/filament/ and rewritten cleanly from scratch with articulated leg skeletal physics, four sculpted leg presets, three standing poses, French garter hardware, liquid-gloss shaders, procedural MIT audio synthesis, and multi-market localization.</p>
+              <p>Yes. SNAGGED's 3D codebase is published under the MIT License on GitHub (<a href="https://github.com/linghuaart/snagged" target="_blank" rel="noopener noreferrer">github.com/linghuaart/snagged</a>). The concept and non-commercial showcase cloth audio are credited to play.liyue.io/filament/; all 3D geometry, articulated leg recoil physics, four sculpted leg presets, three standing poses, French garter hardware, liquid-gloss shaders, and multi-market localization were rewritten cleanly from scratch.</p>
             </details>
             <details>
               <summary>Why is there an 18+ notice in the menu?</summary>
@@ -789,10 +810,25 @@
           </div>
           <nav class="footer-links" aria-label="Footer">
             <a href="#stage">Back to 3D Studio ↑</a>
+            <div class="coffee-wrap coffee-up" id="footerCoffeeWrap">
+              <button type="button" class="footer-btn coffee-inline-btn" id="footerCoffeeTrigger" aria-expanded="false" aria-controls="footerCoffeePopover">Buy a Coffee</button>
+              <div id="footerCoffeePopover" class="coffee-popover" role="region" aria-label="Buy Me a Coffee">
+                <div class="coffee-pop-head">
+                  <strong class="coffee-pop-title" data-coffee-title>Buy the Creator a Coffee</strong>
+                  <p class="coffee-pop-sub" data-coffee-sub>Scan via Alipay to fuel upcoming Japan &amp; Korea editions and new hosiery shaders.</p>
+                </div>
+                <figure class="coffee-qr-stage">
+                  <img src="./assets/coffee-alipay.webp" alt="SNAGGED Alipay Buy Me a Coffee QR Code" width="204" height="306" loading="lazy" decoding="async">
+                </figure>
+                <div class="coffee-pop-foot">
+                  <span data-coffee-hint>Scan with Alipay · Any amount</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="footer-btn" id="footerCollabBtn">Brand Collab</button>
+            <button type="button" class="footer-btn" id="footerAdultBtn">18+ Notice</button>
             <a href="https://github.com/linghuaart/snagged" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="mailto:linghuavip@gmail.com">linghuavip@gmail.com</a>
-            <button type="button" class="footer-btn" id="footerCollabBtn">Brand Collab &amp; Coffee</button>
-            <button type="button" class="footer-btn" id="footerAdultBtn">18+ Notice</button>
           </nav>
         </footer>
       </div>

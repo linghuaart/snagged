@@ -21,6 +21,7 @@ import {
   getDict,
   MARKET_PRESETS,
 } from './i18n.js';
+import { applyGuideLocale } from './guide-i18n.js';
 
 const TAU = Math.PI * 2;
 const HALF_H = 1.4;
@@ -551,6 +552,16 @@ function applyLocale(locale, persist = true) {
   setAttr('#collabEmail', 'placeholder', d.collabFormEmail);
   setAttr('#collabMsg', 'placeholder', d.collabFormMsg);
   setText('#collabSubmitBtn', d.collabFormSend);
+  setText('#coffeeTriggerText', d.coffeePill);
+  setText('#coffeePopKicker', d.coffeePopKicker);
+  setText('#coffeePopTitle', d.coffeePopTitle);
+  setText('#coffeePopSub', d.coffeePopSub);
+  setText('#coffeePopHint', d.coffeePopHint);
+  setText('#coffeePopoverCollab', d.coffeePopCollab);
+  document.querySelectorAll('[data-coffee-title]').forEach((el) => { el.textContent = d.coffeePopTitle; });
+  document.querySelectorAll('[data-coffee-sub]').forEach((el) => { el.textContent = d.coffeePopSub; });
+  document.querySelectorAll('[data-coffee-hint]').forEach((el) => { el.textContent = d.coffeePopHint; });
+
   setText('#coffeeHeading', d.coffeeHeading);
   setText('#coffeeDesc', d.coffeeDesc);
   if (collabCategorySelect) {
@@ -558,6 +569,9 @@ function applyLocale(locale, persist = true) {
       .map((opt) => `<option value="${opt}">${opt}</option>`)
       .join('');
   }
+
+  // Translate the entire below-the-fold flagship monograph into the active locale
+  applyGuideLocale(locale);
 
   updateActiveFabricLabel();
   updateTensionUI(stockings.grab.tension);
@@ -915,9 +929,56 @@ const controls = createInteractionController({
   },
 });
 
+// Standalone Hover-Triggered Buy Me a Coffee Popovers (Topbar + Footer)
+const coffeeWraps = Array.from(document.querySelectorAll('.coffee-wrap'));
+function closeAllCoffeePopovers() {
+  coffeeWraps.forEach((wrap) => {
+    wrap.classList.remove('is-open');
+    const trigger = wrap.querySelector('[aria-expanded]');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  });
+}
+
+coffeeWraps.forEach((wrap) => {
+  const trigger = wrap.querySelector('button');
+  let closeTimer = null;
+  let tracked = false;
+  const openPop = () => {
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    closeStudioMenu();
+    wrap.classList.add('is-open');
+    if (trigger) trigger.setAttribute('aria-expanded', 'true');
+    if (!tracked) {
+      tracked = true;
+      trackEvent('coffee_popover_open', { location: wrap.id || 'coffee' });
+    }
+  };
+  const scheduleClose = () => {
+    if (closeTimer) clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      wrap.classList.remove('is-open');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    }, 180);
+  };
+  wrap.addEventListener('mouseenter', openPop);
+  wrap.addEventListener('mouseleave', scheduleClose);
+  if (trigger) {
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (wrap.classList.contains('is-open')) {
+        closeAllCoffeePopovers();
+      } else {
+        closeAllCoffeePopovers();
+        openPop();
+      }
+    });
+  }
+});
+
 // Top-Right Studio Menu wiring
 exploreToggle.addEventListener('click', (e) => {
   e.stopPropagation();
+  closeAllCoffeePopovers();
   const nextOpen = studioMenu.hidden;
   studioMenu.hidden = !nextOpen;
   exploreToggle.setAttribute('aria-expanded', String(nextOpen));
@@ -927,6 +988,13 @@ document.addEventListener('click', (e) => {
   if (!studioMenu.hidden && !studioMenu.contains(e.target) && e.target !== exploreToggle) {
     closeStudioMenu();
   }
+  if (!coffeeWraps.some((w) => w.contains(e.target))) {
+    closeAllCoffeePopovers();
+  }
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeAllCoffeePopovers();
 });
 
 function openShareModal() {
@@ -966,10 +1034,14 @@ openAdultBtn.addEventListener('click', () => {
 
 function openCollabModal() {
   closeStudioMenu();
+  closeAllCoffeePopovers();
   if (!collabDialog.open) collabDialog.showModal();
 }
 
 openCollabBtn.addEventListener('click', openCollabModal);
+document.querySelector('#coffeePopoverCollab')?.addEventListener('click', (e) => {
+  if (e.currentTarget.tagName === 'BUTTON') openCollabModal();
+});
 document.querySelector('#guideOpenCollabBtn')?.addEventListener('click', openCollabModal);
 document.querySelector('#footerCollabBtn')?.addEventListener('click', openCollabModal);
 document.querySelector('#footerAdultBtn')?.addEventListener('click', () => {

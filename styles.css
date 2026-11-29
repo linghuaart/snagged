@@ -199,6 +199,189 @@ svg:not(.symbols) {
   pointer-events: auto;
 }
 
+/* Standalone Hover-Triggered Buy Me a Coffee Popover */
+.coffee-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.coffee-pill {
+  height: 42px;
+  padding: 0 15px 0 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(26, 20, 23, 0.82);
+  border: 1px solid rgba(238, 178, 146, 0.48);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fce8d8;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(214, 96, 122, 0.18);
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.coffee-pill svg {
+  width: 16px;
+  height: 16px;
+  color: #f4b792;
+  flex-shrink: 0;
+}
+
+.coffee-wrap:hover .coffee-pill,
+.coffee-wrap.is-open .coffee-pill {
+  background: rgba(38, 22, 27, 0.94);
+  border-color: rgba(246, 196, 162, 0.78);
+  box-shadow: 0 10px 28px rgba(214, 96, 122, 0.3);
+}
+
+.coffee-popover {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: min(272px, calc(100vw - 28px));
+  padding: 15px 15px 13px;
+  border-radius: 16px;
+  background: rgba(20, 24, 30, 0.95);
+  border: 1px solid rgba(242, 205, 184, 0.24);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 22px 54px rgba(6, 10, 14, 0.56);
+  color: #f4efe9;
+  z-index: 16;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.2s linear;
+}
+
+/* Invisible hover bridge so cursor gliding from trigger to QR never closes popover */
+.coffee-popover::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
+}
+
+.coffee-wrap:hover .coffee-popover,
+.coffee-wrap.is-open .coffee-popover,
+.coffee-wrap:focus-within .coffee-popover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.coffee-wrap.coffee-up .coffee-popover {
+  top: auto;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  right: auto;
+  transform: translate(-50%, 6px) scale(0.97);
+  transform-origin: bottom center;
+}
+
+.coffee-wrap.coffee-up .coffee-popover::before {
+  top: auto;
+  bottom: -16px;
+}
+
+.coffee-wrap.coffee-up:hover .coffee-popover,
+.coffee-wrap.coffee-up.is-open .coffee-popover,
+.coffee-wrap.coffee-up:focus-within .coffee-popover {
+  transform: translate(-50%, 0) scale(1);
+}
+
+.coffee-pop-head {
+  text-align: center;
+  margin-bottom: 11px;
+}
+
+.coffee-pop-kicker {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f4b792;
+  margin-bottom: 3px;
+}
+
+.coffee-pop-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fbf5ee;
+  line-height: 1.3;
+}
+
+.coffee-pop-sub {
+  margin: 5px 0 0;
+  font-size: 12.2px;
+  line-height: 1.5;
+  color: rgba(242, 234, 226, 0.78);
+}
+
+.coffee-qr-stage {
+  margin: 0 auto 10px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #ffffff;
+  width: fit-content;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+}
+
+.coffee-qr-stage img {
+  display: block;
+  width: 178px;
+  height: auto;
+  border-radius: 6px;
+}
+
+.coffee-pop-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 244, 236, 0.12);
+  font-size: 12px;
+  color: rgba(238, 228, 220, 0.72);
+}
+
+.coffee-pop-link {
+  background: none;
+  border: 0;
+  padding: 2px 4px;
+  color: #f4b792;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.coffee-pop-link:hover {
+  color: #ffe3cf;
+  text-decoration: underline;
+}
+
+.coffee-inline-btn {
+  color: #9b3048 !important;
+  font-weight: 600;
+}
+
 #exploreToggle .close-mark,
 #exploreToggle[aria-expanded="true"] .more-mark {
   display: none;
@@ -1403,6 +1586,10 @@ dialog h2 { font-size: 19px; margin: 0 0 8px; }
   .brand-wordmark { height: 15px; }
   .dock { bottom: max(16px, env(safe-area-inset-bottom)); }
   .round { width: 40px; height: 40px; }
+  .coffee-pill { height: 40px; padding: 0 11px 0 10px; font-size: 12px; gap: 5px; }
+  .coffee-pill svg { width: 14px; height: 14px; }
+  .coffee-popover { right: -46px; }
+  .coffee-qr-stage img { width: 162px; }
   .tools { gap: 5px; }
   #materials { gap: 7px; padding: 6px 8px; }
   .chip { width: 24px; height: 30px; }
