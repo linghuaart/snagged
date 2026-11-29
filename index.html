@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#283e47">
+  <title>SNAGGED — Interactive 3D Sheer Tights, Denier &amp; Fabric Physics</title>
+  <meta name="description" content="Pinch, stretch, snag, and mend real-time 3D sheer tights, glossy black nylon, garter stockings, and pleated skirts in your browser. Explore live 8D–60D denier translucency with zero uploads.">
+  <meta name="keywords" content="SNAGGED, 3D sheer tights, hosiery physics simulator, denier chart interactive, glossy black stockings, garter belt stockings, ripped tights physics, tights ASMR, pleated skirt physics, open source WebGL">
+  <link rel="canonical" href="https://snagged.fogboard.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SNAGGED">
+  <meta property="og:url" content="https://snagged.fogboard.com/">
+  <meta property="og:title" content="SNAGGED — Interactive 3D Sheer Tights, Denier &amp; Fabric Physics">
+  <meta property="og:description" content="Pinch, stretch, snag, and mend real-time 3D sheer tights, French garter stockings, and pleated skirts with live 8D–60D denier tuning and tactile fabric ASMR.">
+  <meta property="og:image" content="https://snagged.fogboard.com/assets/og-snagged.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SNAGGED — Luxury crimson torn-mesh emblem over midnight studio backdrop">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SNAGGED — Interactive 3D Sheer Tights &amp; Fabric Physics">
+  <meta name="twitter:description" content="Real-time 3D sheer tights, snagging ladder-run physics, 8D–60D denier visualizer, French garter belt, and open-source Three.js studio.">
+  <meta name="twitter:image" content="https://snagged.fogboard.com/assets/og-snagged.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "SNAGGED",
+          "url": "https://snagged.fogboard.com/",
+          "applicationCategory": "EntertainmentApplication",
+          "operatingSystem": "Web",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "description": "Open-source interactive 3D sheer tights, hosiery denier translucency, snagging ladder-run, and pleated skirt fabric physics studio running 100% locally in WebGL.",
+          "image": "https://snagged.fogboard.com/assets/og-snagged.png",
+          "inLanguage": ["en", "zh-CN", "ja", "ko"]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is SNAGGED and how does the 3D hosiery physics work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "SNAGGED is an open-source Three.js WebGL interactive studio simulating real-time sheer tights, glossy black nylon, French garter stockings, and pleated wool skirts. Pinching and dragging applies viscoelastic stretch springs, articulated knee-bend recoil, anisotropic silk highlights, and directional ladder-run tears at 60 FPS directly in your browser."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the visual difference between 8D, 15D, 20D, 40D, and 60D sheer tights?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Denier (D) measures yarn linear mass in grams per 9,000 meters. 8D–15D creates ultra-sheer liquid-gloss transparency showing warm skin undertones; 20D–30D gives classic everyday sheer shading with high silhouette contrast; 40D–60D transitions into semi-opaque velvet coverage with noticeably higher snag resistance."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I zoom in or scroll down to read the Denier Atlas?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Regular mouse-wheel scrolling glides smoothly down from the 3D stage to the Denier Atlas and technical reference guide below. To magnify details up to 8× on the 3D canvas, pinch on a trackpad, hold Ctrl or Cmd while scrolling, use the + / − keys, or adjust the zoom slider in Settings."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does SNAGGED upload any personal data, camera feed, or screenshots?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Every WebGL frame, physics step, procedural foley audio sample, and 4:5 or 9:16 PNG share card is computed 100% locally on your device with zero uploads and no login required."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is SNAGGED open source, and what inspired the project?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. SNAGGED is published under the MIT License on GitHub (github.com/linghuaart/snagged). It was conceptually inspired by play.liyue.io/filament/ and rewritten cleanly from scratch with articulated leg skeletal physics, four sculpted leg presets, three standing poses, French garter hardware, liquid-gloss shaders, procedural MIT audio synthesis, and multi-market localization."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why is there an 18+ notice in the menu?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "SNAGGED contains no explicit nudity or pornography, but because its editorial textile showcase features sheer hosiery, lace briefs, and French garter belts styled in sensual studio lighting, it is intended strictly for audiences aged 18 and older."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How can hosiery or fashion skirt brands collaborate with SNAGGED?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Legwear, sheer tights, pleated skirt, and accessory brands can email linghuavip@gmail.com or use the Brand Collaboration form in the top-right menu to commission custom 3D denier lookbooks, signature fabric weaves, or co-branded interactive try-on pages."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I share my exact stocking, denier, skirt, and lighting configuration?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Open the top-right Studio Menu and select Share Look & Card to copy a deep-link URL encoding your exact hosiery weave, denier, skirt, garter mode, leg silhouette, pose, and lighting mood, or export a 1080×1350 (4:5) or 1080×1920 (9:16) editorial PNG card."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="helpIcon" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5"/>
+        <path d="M9.8 9.3a2.3 2.3 0 0 1 4.5.6c0 1.9-2.3 2-2.3 4m0 2v.2"/>
+      </symbol>
+      <symbol id="expandIcon" viewBox="0 0 24 24">
+        <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>
+      </symbol>
+      <symbol id="stitchIcon" viewBox="0 0 24 24">
+        <path d="M4 20c1-4 8-12 13-16 3-2 5 1 2 4C14 13 7 19 4 20Z"/>
+        <path d="m16.5 7.5 1-1M20 4c2 2 1 5-1 7s-2 4 0 5"/>
+      </symbol>
+      <symbol id="viewIcon" viewBox="0 0 24 24">
+        <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M4 7.5l8 4.5v9"/>
+      </symbol>
+      <symbol id="cameraIcon" viewBox="0 0 24 24">
+        <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2l1.4-2h4.2l1.4 2h2A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-9Z"/>
+        <circle cx="12" cy="12.8" r="3.4"/>
+      </symbol>
+      <symbol id="shareIcon" viewBox="0 0 24 24">
+        <circle cx="18" cy="5.5" r="2.5"/>
+        <circle cx="6" cy="12" r="2.5"/>
+        <circle cx="18" cy="18.5" r="2.5"/>
+        <path d="m8.3 10.8 7.4-4.1M8.3 13.2l7.4 4.1"/>
+      </symbol>
+      <symbol id="githubIcon" viewBox="0 0 24 24">
+        <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>
+      </symbol>
+      <symbol id="coffeeIcon" viewBox="0 0 24 24">
+        <path d="M17 8h1.5a2.5 2.5 0 0 1 0 5H17"/>
+        <path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/>
+        <path d="M8 3.5v1.8M11.5 3.5v1.8M15 3.5v1.8"/>
+      </symbol>
+      <symbol id="shieldIcon" viewBox="0 0 24 24">
+        <path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z"/>
+        <path d="M12 8.5v4.2M12 15.8v.2"/>
+      </symbol>
+      <symbol id="checkIcon" viewBox="0 0 24 24">
+        <path d="m5.5 12 4.2 4.2L18.5 7"/>
+      </symbol>
+      <symbol id="closeIcon" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18"/>
+      </symbol>
+      <symbol id="wrenchIcon" viewBox="0 0 24 24">
+        <path d="M14.2 5.1a5.2 5.2 0 0 0-6.5 6.6l-4.8 4.8a2.3 2.3 0 0 0 3.3 3.3l4.8-4.8a5.2 5.2 0 0 0 6.6-6.5l-3.2 3.1-2.9-2.9 3.1-3.2Z"/>
+      </symbol>
+      <symbol id="moreIcon" viewBox="0 0 24 24">
+        <g fill="currentColor" stroke="none">
+          <circle cx="5" cy="12" r="1.6"/>
+          <circle cx="12" cy="12" r="1.6"/>
+          <circle cx="19" cy="12" r="1.6"/>
+        </g>
+      </symbol>
+      <symbol id="immersiveIcon" viewBox="0 0 24 24">
+        <path d="M3 3l18 18M10 5.5a11 11 0 0 1 2-.2c5.1 0 8.5 4.8 9.5 6.7a17 17 0 0 1-3 3.9M15.4 18.1c-1 .4-2.2.6-3.4.6-5.1 0-8.5-4.8-9.5-6.7a17 17 0 0 1 4.1-4.8M9.9 10A3 3 0 0 0 14 14.1"/>
+      </symbol>
+      <symbol id="resetViewIcon" viewBox="0 0 24 24">
+        <path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.7"/>
+        <path d="M4 4.5v4.2h4.2"/>
+      </symbol>
+      <symbol id="musicIcon" viewBox="0 0 24 24">
+        <path d="M9 17V6l11-2v11M9 9l11-2"/>
+        <ellipse cx="6" cy="17.5" rx="3" ry="2.5"/>
+        <ellipse cx="17" cy="15.5" rx="3" ry="2.5"/>
+      </symbol>
+      <symbol id="chevronDownIcon" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main>
+    <section id="stage" class="stage" data-mood="slate" aria-label="SNAGGED interactive 3D hosiery physics studio">
+      <canvas id="scene" tabindex="0" aria-label="Drag stockings or pleated skirt, drag background to orbit 360 degrees, double-click background to reset." data-engine="three.js r174"></canvas>
+
+      <header class="topbar">
+        <a class="brand" href="#stage" aria-label="SNAGGED">
+          <img class="brand-mark" src="./assets/snagged-mark.png" alt="" width="36" height="36" decoding="async">
+          <img class="brand-wordmark" src="./assets/snagged-wordmark.png" alt="SNAGGED" width="142" height="19" decoding="async">
+        </a>
+
+        <nav id="exploreNav" class="studio-nav" aria-label="Studio Menu">
+          <button id="quickShareBtn" class="round" type="button" title="Share Look &amp; Card" aria-label="Share Look &amp; Card">
+            <svg aria-hidden="true"><use href="#shareIcon"></use></svg>
+          </button>
+          <button id="exploreToggle" class="round" type="button" title="Studio Menu" aria-label="Studio Menu" aria-controls="studioMenu" aria-expanded="false">
+            <svg aria-hidden="true">
+              <use class="more-mark" href="#moreIcon"></use>
+              <use class="close-mark" href="#closeIcon"></use>
+            </svg>
+          </button>
+
+          <div id="studioMenu" class="studio-menu" hidden>
+            <div class="menu-block">
+              <span class="menu-heading" id="menuLangHeading">Language</span>
+              <div class="menu-lang-pills" id="langPicker" role="group" aria-label="Language">
+                <button type="button" data-lang="en" aria-pressed="true">EN</button>
+                <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+                <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+                <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+              </div>
+            </div>
+
+            <div class="menu-block">
+              <span class="menu-heading" id="menuStudioHeading">Studio &amp; Share</span>
+              <button id="openShareBtn" class="menu-item" type="button">
+                <svg aria-hidden="true"><use href="#shareIcon"></use></svg>
+                <span id="menuShareText">Share Look &amp; Card</span>
+              </button>
+              <button id="captureBtn" class="menu-item" type="button">
+                <svg aria-hidden="true"><use href="#cameraIcon"></use></svg>
+                <span id="menuCaptureText">Save HD Frame (S)</span>
+              </button>
+              <div class="menu-row-2">
+                <button id="quickFront" class="menu-chip" type="button">
+                  <svg aria-hidden="true"><use href="#resetViewIcon"></use></svg>
+                  <span id="menuFrontText">Front View</span>
+                </button>
+                <button id="quickSide" class="menu-chip" type="button">
+                  <svg aria-hidden="true"><use href="#viewIcon"></use></svg>
+                  <span id="menuSideText">Side View</span>
+                </button>
+              </div>
+              <button id="help" class="menu-item" type="button">
+                <svg aria-hidden="true"><use href="#helpIcon"></use></svg>
+                <span id="menuGuideText">Controls Guide</span>
+              </button>
+            </div>
+
+            <div class="menu-block">
+              <span class="menu-heading" id="menuCommunityHeading">Open Source &amp; Collab</span>
+              <a id="menuGithubLink" class="menu-item" href="https://github.com/linghuaart/snagged" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true"><use href="#githubIcon"></use></svg>
+                <span id="menuGithubText">GitHub Open Source</span>
+              </a>
+              <button id="openCollabBtn" class="menu-item menu-accent" type="button">
+                <svg aria-hidden="true"><use href="#coffeeIcon"></use></svg>
+                <span id="menuCollabText">Brand Collab &amp; Coffee</span>
+              </button>
+              <button id="openAdultBtn" class="menu-item menu-adult" type="button">
+                <svg aria-hidden="true"><use href="#shieldIcon"></use></svg>
+                <span id="menuAdultText">18+ Artistic Notice</span>
+                <em class="badge-18">18+</em>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <div class="grab-hint" id="grabHint">
+        <span></span><i></i><b id="grabHintText">Pinch &amp; drag</b>
+      </div>
+
+      <a class="scroll-cue" href="#editorialGuide" id="scrollCue">
+        <span id="scrollCueText">Denier Atlas &amp; Physics Guide</span>
+        <svg aria-hidden="true"><use href="#chevronDownIcon"></use></svg>
+      </a>
+
+      <div class="dock">
+        <button id="materials" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="materialPanel">
+          <canvas class="chip" width="64" height="68" aria-hidden="true"></canvas>
+          <span>
+            <small id="materialLabel">Fabric</small>
+            <b id="activeFabric">Ink Black · 20 D</b>
+          </span>
+          <svg viewBox="0 0 24 24"><path d="m7 14 5-5 5 5"/></svg>
+        </button>
+
+        <div class="tools">
+          <button id="unpin" type="button" class="action" hidden>Release</button>
+          <button id="undoTear" type="button" class="action" hidden title="Undo last snag (Ctrl / ⌘ + Z)" aria-label="Undo last snag">↶</button>
+          <button id="repair" type="button" class="action" hidden>
+            <svg aria-hidden="true"><use href="#stitchIcon"></use></svg><span id="repairLabel">Mend</span>
+          </button>
+          <button id="zoom" type="button" class="round" title="Settings" aria-label="Settings" aria-controls="zoomPanel" aria-expanded="false">
+            <svg aria-hidden="true"><use href="#wrenchIcon"></use></svg>
+          </button>
+          <button id="expand" type="button" class="round" aria-label="Fullscreen" title="Fullscreen">
+            <svg aria-hidden="true"><use href="#expandIcon"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <section id="zoomPanel" aria-label="Settings" hidden>
+        <div>
+          <label for="magnification" id="zoomLabelText">Zoom</label>
+          <output id="zoomValue" for="magnification">1.00×</output>
+        </div>
+        <input id="magnification" type="range" min="1" max="8" step="0.01" value="1" aria-label="Zoom">
+        <div class="zoom-actions">
+          <button id="resetZoom" type="button">Reset view</button>
+        </div>
+
+        <div class="panel-section">
+          <span class="section-label" id="viewLabelText">Angle</span>
+          <div class="view-pills" id="viewPills">
+            <button type="button" data-yaw="0" data-view-idx="0" aria-pressed="true">Front</button>
+            <button type="button" data-yaw="0.72" data-view-idx="1" aria-pressed="false">3/4</button>
+            <button type="button" data-yaw="1.5708" data-view-idx="2" aria-pressed="false">Side</button>
+            <button type="button" data-yaw="3.1416" data-view-idx="3" aria-pressed="false">Back</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <span class="section-label" id="lightingLabelText">Studio Mood</span>
+          <div class="mood-pills" id="moodPicker">
+            <button type="button" data-mood="slate" aria-pressed="true"><i class="dot-slate"></i><span>Slate</span></button>
+            <button type="button" data-mood="amber" aria-pressed="false"><i class="dot-amber"></i><span>Amber</span></button>
+            <button type="button" data-mood="noir" aria-pressed="false"><i class="dot-noir"></i><span>Noir</span></button>
+          </div>
+        </div>
+
+        <fieldset class="inspect-options">
+          <legend id="inspectLegendText">Inspection</legend>
+          <label><input type="checkbox" id="stillAir"> <span id="stillAirLabel">Still air</span></label>
+          <label><input type="checkbox" id="sideLight"> <span id="sideLightLabel">Side light</span></label>
+          <label><input type="checkbox" id="soundOn" checked> <span id="soundOnLabel">Fabric ASMR</span></label>
+          <label><input type="checkbox" id="touchPulse"> <span id="touchPulseLabel">Haptics</span></label>
+        </fieldset>
+
+        <div class="preferences">
+          <button type="button" class="round" id="musicToggle" aria-label="Ambient Music" title="Ambient Music" aria-pressed="false" data-on="ON" data-off="OFF">
+            <svg aria-hidden="true"><use href="#musicIcon"></use></svg>
+            <span id="bgMusicLabel">Ambient Music</span>
+          </button>
+          <button id="enterImmersive" type="button">
+            <svg aria-hidden="true"><use href="#immersiveIcon"></use></svg><span id="enterImmersiveLabel">Immersive Mode</span>
+          </button>
+        </div>
+      </section>
+
+      <div id="toast" class="stage-toast" role="status" aria-live="polite"></div>
+      <div id="error" hidden></div>
+
+      <!-- Wardrobe & Silhouette Dialog -->
+      <dialog id="materialPanel" aria-labelledby="materialTitle">
+        <form method="dialog">
+          <button class="x" id="closeMaterialBtn" aria-label="Close panel"><svg aria-hidden="true"><use href="#closeIcon"></use></svg></button>
+        </form>
+        <div class="panel-title">
+          <h2 id="materialTitle">Atelier Wardrobe</h2>
+        </div>
+        <div class="garments" role="tablist" aria-label="Category">
+          <button id="stockingTab" type="button" role="tab" aria-controls="stockingPanel" aria-selected="true">Hosiery</button>
+          <button id="skirtTab" type="button" role="tab" aria-controls="skirtPanel" aria-selected="false" tabindex="-1">Skirt</button>
+          <button id="legShapeTab" type="button" role="tab" aria-controls="legShapePanel" aria-selected="false" tabindex="-1">Silhouette</button>
+        </div>
+
+        <div id="stockingPanel" role="tabpanel" aria-labelledby="stockingTab">
+          <div class="swatches" id="stockingSwatches">
+            <button type="button" class="swatch" data-color="0" aria-pressed="true"><canvas aria-hidden="true" width="360" height="140"></canvas><span>Ink Black</span><i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i></button>
+            <button type="button" class="swatch" data-color="1" aria-pressed="false"><canvas aria-hidden="true" width="360" height="140"></canvas><span>Pearl Ivory</span><i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i></button>
+            <button type="button" class="swatch" data-color="2" aria-pressed="false"><canvas aria-hidden="true" width="360" height="140"></canvas><span>Fine Fishnet</span><i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i></button>
+            <button type="button" class="swatch" data-color="3" aria-pressed="false"><canvas aria-hidden="true" width="360" height="140"></canvas><span>White Floral Lace</span><i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i></button>
+            <button type="button" class="swatch" data-color="4" aria-pressed="false"><canvas aria-hidden="true" width="360" height="140"></canvas><span>Caramel Sheer</span><i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i></button>
+            <button type="button" class="swatch" data-color="5" aria-pressed="false"><canvas aria-hidden="true" width="360" height="140"></canvas><span>Sheer Pinstripe</span><i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i></button>
+            <button type="button" class="swatch" data-color="6" aria-pressed="false"><canvas aria-hidden="true" width="360" height="140"></canvas><span>Liquid Gloss Black</span><i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i></button>
+            <button type="button" class="swatch" data-color="7" aria-pressed="false"><canvas aria-hidden="true" width="360" height="140"></canvas><span>Burgundy Wine</span><i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i></button>
+          </div>
+
+          <section class="group accessory-group">
+            <h3 id="accessoryHeading">Welt &amp; Garter</h3>
+            <div class="seg-pills" id="accessoryPills" role="group" aria-label="Welt and Garter">
+              <button type="button" data-accessory="seamless" aria-pressed="false">Sheer Tights</button>
+              <button type="button" data-accessory="stayup" aria-pressed="false">Satin Stay-Up</button>
+              <button type="button" data-accessory="garter" aria-pressed="true">French Garter</button>
+            </div>
+          </section>
+
+          <section class="group settings">
+            <h3 id="tuningHeading">Weave Tuning</h3>
+            <label for="denier"><span id="denierLabelText">Denier</span><output id="denValue" for="denier">20 D</output></label>
+            <input type="range" id="denier" min="8" max="60" step="1" value="20" style="--fill: 23.076923076923077%;">
+            <label for="elastic"><span id="elasticLabelText">Elasticity</span><output id="elasticValue" for="elastic">65%</output></label>
+            <input type="range" id="elastic" min="20" max="95" step="1" value="65" style="--fill: 60%;">
+          </section>
+
+          <section class="group feedback">
+            <div class="tension-title">
+              <h3 id="tensionHeading">Stretch Tension</h3>
+              <output id="strain">0%</output>
+            </div>
+            <div class="meter" id="tensionMeter" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <p id="condition"><i></i><span>Fabric intact</span></p>
+          </section>
+        </div>
+
+        <div id="skirtPanel" role="tabpanel" aria-labelledby="skirtTab" hidden>
+          <div class="swatches" id="skirtSwatches">
+            <button type="button" class="swatch" data-skirt="0" aria-pressed="true"><canvas aria-hidden="true" width="360" height="140"></canvas><span>Obsidian Trim Pleated</span><i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i></button>
+            <button type="button" class="swatch" data-skirt="1" aria-pressed="false"><canvas aria-hidden="true" width="360" height="140"></canvas><span>Slate Blue Tartan</span><i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i></button>
+            <button type="button" class="swatch" data-skirt="2" aria-pressed="false"><canvas aria-hidden="true" width="360" height="140"></canvas><span>Crimson Black Tartan</span><i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i></button>
+            <button type="button" class="swatch" data-skirt="3" aria-pressed="false"><canvas aria-hidden="true" width="360" height="140"></canvas><span>Ivory Tennis Skirt</span><i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i></button>
+            <button type="button" class="swatch" data-skirt="4" aria-pressed="false"><canvas aria-hidden="true" width="360" height="140"></canvas><span>Camel Brushed Wool</span><i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i></button>
+          </div>
+        </div>
+
+        <div id="legShapePanel" role="tabpanel" aria-labelledby="legShapeTab" hidden>
+          <section class="group pose-group">
+            <h3 id="poseHeading">Stance &amp; Mood</h3>
+            <div class="seg-pills" id="posePills" role="group" aria-label="Stance">
+              <button type="button" data-pose="upright" aria-pressed="false">Poised Upright</button>
+              <button type="button" data-pose="contrapposto" aria-pressed="true">Contrapposto</button>
+              <button type="button" data-pose="shy" aria-pressed="false">Soft Inward</button>
+            </div>
+          </section>
+          <h3 class="sub-head" id="legShapeHeading">Leg Sculpture</h3>
+          <div class="leg-shapes" id="legShapeList">
+            <button type="button" class="leg-card" data-shape="classic" aria-pressed="true">
+              <svg viewBox="0 0 64 88" aria-hidden="true"><path d="M16 8 C12 24 14 42 18 54 C15 66 17 78 20 84 M28 16 C28 32 27 46 25 54 C26 66 25 78 24 84 M48 8 C52 24 50 42 46 54 C49 66 47 78 44 84 M36 16 C36 32 37 46 39 54 C38 66 39 78 40 84"/></svg>
+              <div><b>Editorial Classic</b><small>Balanced magazine proportions &amp; soft curves</small></div>
+              <i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i>
+            </button>
+            <button type="button" class="leg-card" data-shape="slender" aria-pressed="false">
+              <svg viewBox="0 0 64 88" aria-hidden="true"><path d="M18 8 C15 24 17 42 20 54 C18 66 19 78 21 84 M27 16 C27 32 26 46 25 54 C26 66 25 78 24 84 M46 8 C49 24 47 42 44 54 C46 66 45 78 43 84 M37 16 C37 32 38 46 39 54 C38 66 39 78 40 84"/></svg>
+              <div><b>Runway Slender</b><small>Elongated silhouette, airy thigh gap &amp; fine ankle</small></div>
+              <i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i>
+            </button>
+            <button type="button" class="leg-card" data-shape="curvy" aria-pressed="false">
+              <svg viewBox="0 0 64 88" aria-hidden="true"><path d="M13 8 C8 25 11 42 17 54 C13 66 16 78 20 84 M30 15 C30 31 28 45 26 54 C27 66 26 78 24 84 M51 8 C56 25 53 42 47 54 C51 66 48 78 44 84 M34 15 C34 31 36 45 38 54 C37 66 38 78 40 84"/></svg>
+              <div><b>Plush Hourglass</b><small>Lush upper thigh fullness &amp; sculpted curve</small></div>
+              <i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i>
+            </button>
+            <button type="button" class="leg-card" data-shape="athletic" aria-pressed="false">
+              <svg viewBox="0 0 64 88" aria-hidden="true"><path d="M15 8 C10 24 13 42 18 53 C12 64 16 77 20 84 M29 16 C29 31 27 45 25 53 C27 64 26 77 24 84 M49 8 C54 24 51 42 46 53 C52 64 48 77 44 84 M35 16 C35 31 37 45 39 53 C37 64 38 77 40 84"/></svg>
+              <div><b>Toned Athletic</b><small>Defined quadriceps sweep &amp; high sculpted calf</small></div>
+              <i aria-hidden="true"><svg><use href="#checkIcon"></use></svg></i>
+            </button>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Studio Guide Dialog -->
+      <dialog id="guide" aria-labelledby="guideTitle">
+        <form method="dialog">
+          <button class="x" id="closeGuideBtn" aria-label="Close"><svg aria-hidden="true"><use href="#closeIcon"></use></svg></button>
+          <div class="guide-brand-hero">
+            <img src="./assets/snagged-logo.png" alt="SNAGGED" width="176" height="128" decoding="async">
+          </div>
+          <h2 id="guideTitle">Studio Guide</h2>
+          <dl id="guideList"></dl>
+          <button class="repair" id="guideStartBtn">Back to Studio</button>
+        </form>
+      </dialog>
+
+      <!-- Viral Share & Branded Look Card Dialog -->
+      <dialog id="shareDialog" aria-labelledby="shareTitle">
+        <form method="dialog">
+          <button class="x" aria-label="Close"><svg aria-hidden="true"><use href="#closeIcon"></use></svg></button>
+          <div class="guide-brand-hero compact">
+            <img src="./assets/snagged-logo.png" alt="SNAGGED" width="136" height="99" decoding="async">
+          </div>
+          <h2 id="shareTitle">Share Your Look</h2>
+          <p class="dialog-lead" id="shareDesc">Deep-link encodes your exact stocking, denier, skirt, garter, silhouette, and lighting.</p>
+          <div class="share-spec-pill" id="shareSpecPreview">Ink Black · 20 D · French Garter</div>
+
+          <label class="share-toggle">
+            <input type="checkbox" id="shareWatermarkToggle" checked>
+            <span id="shareWatermarkLabel">Include SNAGGED lookbook footer</span>
+          </label>
+
+          <div class="share-card-grid">
+            <button type="button" class="btn-solid" id="exportCard45Btn">Save 4:5 Card</button>
+            <button type="button" class="btn-solid" id="exportCard916Btn">Save 9:16 Story</button>
+          </div>
+
+          <div class="share-social-grid">
+            <button type="button" class="btn-outline" id="copyLookLinkBtn">Copy Look Link</button>
+            <button type="button" class="btn-outline" id="nativeShareBtn" hidden>System Share</button>
+            <button type="button" class="btn-outline" id="shareXBtn">Post on X</button>
+            <button type="button" class="btn-outline" id="shareRedditBtn">Reddit</button>
+            <button type="button" class="btn-outline" id="shareTelegramBtn">Telegram</button>
+          </div>
+        </form>
+      </dialog>
+
+      <!-- 18+ Artistic Content Notice Dialog -->
+      <dialog id="adultDialog" aria-labelledby="adultTitle">
+        <form method="dialog">
+          <button class="x" aria-label="Close"><svg aria-hidden="true"><use href="#closeIcon"></use></svg></button>
+          <div class="adult-badge-row"><span class="badge-18 lg">18+</span></div>
+          <h2 id="adultTitle">18+ Artistic &amp; Content Notice</h2>
+          <div id="adultBodyList" class="dialog-paragraphs"></div>
+          <button class="repair" id="adultConfirmBtn">I am 18+ · Continue</button>
+        </form>
+      </dialog>
+
+      <!-- Brand Collaboration & Buy Me a Coffee Dialog -->
+      <dialog id="collabDialog" class="wide-dialog" aria-labelledby="collabTitle">
+        <form method="dialog">
+          <button class="x" aria-label="Close"><svg aria-hidden="true"><use href="#closeIcon"></use></svg></button>
+        </form>
+        <div class="guide-brand-hero compact">
+          <img src="./assets/snagged-logo.png" alt="SNAGGED" width="136" height="99" decoding="async">
+        </div>
+        <h2 id="collabTitle">Brand Collaborations &amp; Support</h2>
+        <p class="dialog-lead" id="collabIntro">Are you a hosiery, tights, pleated skirt, or intimate apparel brand? Partner with SNAGGED to showcase real denier translucency and co-branded 3D try-on editions.</p>
+
+        <div class="email-strip">
+          <div>
+            <small id="collabEmailLabel">Direct Collaboration Email</small>
+            <a href="mailto:linghuavip@gmail.com">linghuavip@gmail.com</a>
+          </div>
+          <button type="button" class="btn-outline sm" id="copyEmailBtn">Copy Email</button>
+        </div>
+
+        <form id="collabForm" class="collab-form">
+          <input type="text" id="collabBrand" required placeholder="Brand / Label Name">
+          <select id="collabCategory" aria-label="Category"></select>
+          <input type="email" id="collabEmail" required placeholder="Your Contact Email">
+          <textarea id="collabMsg" rows="3" required placeholder="Tell us about your collection or campaign idea…"></textarea>
+          <button type="submit" class="repair" id="collabSubmitBtn">Send Inquiry via Email</button>
+        </form>
+
+        <section class="coffee-box">
+          <div class="coffee-copy">
+            <h3 id="coffeeHeading">Buy Me a Coffee</h3>
+            <p id="coffeeDesc">SNAGGED is free and open-source. Scan via Alipay to buy the creator a coffee and fuel upcoming country editions &amp; fabrics.</p>
+          </div>
+          <figure class="coffee-qr">
+            <img src="./assets/coffee-alipay.webp" alt="SNAGGED Alipay Buy Me a Coffee QR Code" width="180" height="270" loading="lazy" decoding="async">
+          </figure>
+        </section>
+      </dialog>
+
+      <button id="immersiveToggle" class="round" type="button" title="Exit" aria-label="Exit">
+        <span class="immersive-face">
+          <svg aria-hidden="true"><use href="#immersiveIcon"></use></svg>
+          <span id="exitImmersiveLabel">Exit</span>
+        </span>
+      </button>
+    </section>
+
+    <!-- SSR-Rendered, Native Lazy-Painted (content-visibility: auto) Flagship SEO & GEO Monograph -->
+    <article id="editorialGuide" class="snagged-guide" aria-label="SNAGGED Denier Atlas and 3D Fabric Physics Reference">
+      <div class="guide-shell">
+        <header class="guide-hero">
+          <p class="guide-kicker">SNAGGED STUDIO · INTERACTIVE 3D TEXTILE &amp; HOSIERY ATLAS</p>
+          <h1>SNAGGED — Interactive 3D Sheer Tights, Denier &amp; Fabric Physics Studio</h1>
+          <p class="guide-lead">Curious how 12D liquid-gloss nylon differs from 40D velvet black tights, or how directional ladder runs split under tension? SNAGGED pairs an interactive <strong>real-time 3D sheer hosiery, French garter, and pleated wool skirt physics simulator</strong> above the fold with a practical denier comparison reference below. Every shader, viscoelastic spring, procedural ASMR foley stroke, and 4:5 or 9:16 look card runs 100% locally in your browser with zero uploads.</p>
+
+          <div class="spec-strip" role="list">
+            <div class="spec-card" role="listitem">
+              <strong>8D – 60D Live</strong>
+              <span>Continuous denier opacity, subsurface skin glow &amp; yarn sheen tuning</span>
+            </div>
+            <div class="spec-card" role="listitem">
+              <strong>32 Multi-Tear Snags</strong>
+              <span>Viscoelastic pull threshold, rim peeling &amp; vertical ladder-run shaders</span>
+            </div>
+            <div class="spec-card" role="listitem">
+              <strong>4 Silhouettes · 3 Poses</strong>
+              <span>Classic, Slender, Curvy &amp; Athletic legs with articulated knee-bend recoil</span>
+            </div>
+            <div class="spec-card" role="listitem">
+              <strong>0 Uploads · MIT Open</strong>
+              <span>100% client-side Three.js WebGL &amp; procedural audio; inspect source on GitHub</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="guide-band" aria-labelledby="h-denier">
+          <p class="band-kicker">01 · INTERACTIVE DENIER COMPARISON</p>
+          <h2 id="h-denier">Sheer Tights Denier Chart (8D to 60D) — Test Every Weight Live in 3D</h2>
+          <p>Denier (<strong>D</strong>) measures the mass in grams of 9,000 meters of nylon filament. Lower numbers create whisper-thin sheer stockings that reveal warm skin curvature and specular rim highlights; higher numbers produce velvety coverage with noticeably stronger snag resistance. Click any row below to jump straight back to the 3D studio with that exact weight applied.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Denier</th>
+                  <th>Classification</th>
+                  <th>Sheer Opacity &amp; Sheen</th>
+                  <th>Snag Sensitivity</th>
+                  <th>Best Styling &amp; Search Intent</th>
+                  <th>Live 3D</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>8D – 12D</strong></td>
+                  <td>Ultra-Sheer / Liquid Gloss</td>
+                  <td>Luminous translucent veil; crisp anisotropic wet-silk highlight along thigh crest</td>
+                  <td>Very high — rapid pull snaps immediately into fine vertical runs</td>
+                  <td>Evening editorial, glossy black nylon, summer sheer</td>
+                  <td><button type="button" class="try-preset" data-preset="gloss12">Try 12D ↑</button></td>
+                </tr>
+                <tr>
+                  <td><strong>15D – 20D</strong></td>
+                  <td>Classic Everyday Sheer</td>
+                  <td>Balanced skin-tone warm glow with darkened silhouette edge falloff (Fresnel)</td>
+                  <td>High — elastic stretch zone before crisp directional ladder split</td>
+                  <td>Office styling, French garter stockings, satin stay-up welts</td>
+                  <td><button type="button" class="try-preset" data-preset="ink20">Try 20D ↑</button></td>
+                </tr>
+                <tr>
+                  <td><strong>30D</strong></td>
+                  <td>Semi-Sheer Editorial</td>
+                  <td>Soft smoky veil with smooth knee gradients; signature Japanese <em>kuro-tights</em> look</td>
+                  <td>Medium — holds deeper pinch cones before tearing</td>
+                  <td>Pleated tartan skirts, autumn street fashion, <em>Zettai Ryouiki</em></td>
+                  <td><button type="button" class="try-preset" data-preset="jp30">Try 30D ↑</button></td>
+                </tr>
+                <tr>
+                  <td><strong>40D – 60D</strong></td>
+                  <td>Demi-Opaque Velvet</td>
+                  <td>Dense matte-velvet weave showing warm glow only across stretched knee peaks</td>
+                  <td>Low — resilient high-denier weave with soft elastic snap-back</td>
+                  <td>Winter layering, burgundy wine tights, cozy brushed wool pleats</td>
+                  <td><button type="button" class="try-preset" data-preset="wine45">Try 45D ↑</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="guide-band" aria-labelledby="h-physics">
+          <p class="band-kicker">02 · REAL-TIME TEXTILE ENGINEERING</p>
+          <h2 id="h-physics">How SNAGGED Simulates Real Knit Tension, Articulated Leg Recoil &amp; Ladder Runs</h2>
+          <p>Static lookbook photos and flat 2D swatches cannot show how sheer nylon behaves across a curved thigh under directional force. SNAGGED combines four synchronized real-time WebGL subsystems so every pinch, glide, and tear responds like living fabric:</p>
+          <ol class="mech-list">
+            <li><strong>Articulated Hip &amp; Knee Spring-Dampers:</strong> Instead of sliding the entire torso like a rigid mannequin, pulling on either leg bends that specific hip and knee naturally while keeping the waist composed, then releases an organic reflex recoil into the skirt pleats when the nylon snaps.</li>
+            <li><strong>Viscoelastic Pull-Speed Snagging &amp; 32 Analytical Tears:</strong> Slow pulls stretch an elastic cone; brisk outward jerks lower the breaking threshold and split into up to 16 analytical shader-rendered tears per leg complete with rolled edges, bridging nylon filaments, and tapering vertical ladder runs.</li>
+            <li><strong>Dual-Lobe Anisotropic Silk Shading &amp; Chiaroscuro Shadow:</strong> Custom GLSL fragment shaders model Fresnel edge darkening, micro-knit shimmer, soft-tissue welt indentation under satin stay-ups and French garter clasps, and restrained cavity shadow beneath lifted pleats.</li>
+            <li><strong>Procedural 3-Take WebAudio Fabric ASMR:</strong> All five cloth foley layers (sheer nylon rub, brushed wool, crisp cotton, elastic snap, and fibrous tear) plus the looping ambient jazz track are synthesized cleanly from code via deterministic digital signal processing—zero copyrighted recordings and zero external audio trackers.</li>
+          </ol>
+        </section>
+
+        <section class="guide-band" aria-labelledby="h-wardrobe">
+          <p class="band-kicker">03 · HOSIERY WEAVES, WELTS &amp; SKIRT CATALOG</p>
+          <h2 id="h-wardrobe">Eight Curated Hosiery Weaves, Three Welt Styles &amp; Five Pleated Skirts</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Collection</th>
+                  <th>Included Presets</th>
+                  <th>Optical &amp; Physical Signature</th>
+                  <th>Quick Load</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Hosiery Weaves (8)</strong></td>
+                  <td>Ink Black, Pearl Ivory, Fine Fishnet, White Floral Lace, Caramel Sheer, Sheer Pinstripe, Liquid Gloss Black, Burgundy Wine</td>
+                  <td>Procedural weave maps, dual-lobe liquid specular, sheer Fresnel edge shading</td>
+                  <td><button type="button" class="try-preset" data-preset="lace">Try Lace ↑</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Welt &amp; Garter (3)</strong></td>
+                  <td>Sheer Tights (Seamless), Satin Stay-Up Band, 4-Strap French Garter Belt</td>
+                  <td>Realistic upper-thigh soft-tissue compression groove &amp; champagne-gold metallic clasps</td>
+                  <td><button type="button" class="try-preset" data-preset="garter">Try Garter ↑</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Pleated Skirts (5)</strong></td>
+                  <td>Obsidian Double-Stripe, Slate Blue Tartan, Crimson Black Tartan, Ivory Tennis, Camel Brushed Wool</td>
+                  <td>Idle wind harmonics, localized 2–3 pleat lift constraint &amp; thigh-recoil ripple impulse</td>
+                  <td><button type="button" class="try-preset" data-preset="camel">Try Camel ↑</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Silhouettes &amp; Poses</strong></td>
+                  <td>Editorial Classic, Runway Slender, Plush Hourglass, Toned Athletic · Upright, Contrapposto, Soft Inward</td>
+                  <td>Smooth Catmull-Rom anatomical profile sculpting with live mesh &amp; stocking re-skinning</td>
+                  <td><button type="button" class="try-preset" data-preset="curvy">Try Curvy ↑</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="guide-band" aria-labelledby="h-products">
+          <p class="band-kicker">04 · SNAGGED STUDIO PRODUCT ROADMAP</p>
+          <h2 id="h-products">Upcoming Regional Editions &amp; Interactive Studio Products</h2>
+          <p>SNAGGED is engineered as a modular 3D interactive textile hub on <strong>snagged.fogboard.com</strong>. Beyond the flagship sheer tights &amp; pleated skirt studio above, upcoming regional releases and companion interactive experiments will launch directly in this catalog:</p>
+          <div class="product-grid">
+            <div class="product-card is-live">
+              <span class="p-tag">LIVE · FLAGSHIP</span>
+              <h3>SNAGGED Core Studio</h3>
+              <p>8 hosiery weaves, 8D–60D live denier tuning, 32 multi-tear ladder physics, French garter hardware, 5 pleated skirts &amp; 4 leg silhouettes.</p>
+              <a href="#stage">Launch Above ↑</a>
+            </div>
+            <div class="product-card">
+              <span class="p-tag">NEXT · JAPAN EDITION</span>
+              <h3>SNAGGED Tokyo · Denier Split</h3>
+              <p>Side-by-side left/right leg denier comparator (20D vs 80D), thigh-high <em>Zettai Ryouiki</em> compression slider &amp; JK tartan lookbook.</p>
+              <button type="button" class="try-preset link-like" data-preset="jp30">Preview JP Styling ↑</button>
+            </div>
+            <div class="product-card">
+              <span class="p-tag">PLANNED · SEOUL EDITION</span>
+              <h3>SNAGGED Seoul · Gloss &amp; Slit</h3>
+              <p>High-waist office pencil skirt with reactive rear vent physics paired with 8D–15D high-gloss sheer black &amp; nude nylon.</p>
+              <button type="button" class="try-preset link-like" data-preset="kr12">Preview KR Styling ↑</button>
+            </div>
+            <div class="product-card">
+              <span class="p-tag">PLANNED · NOIR EDITION</span>
+              <h3>SNAGGED Noir · Backseam ASMR</h3>
+              <p>Vintage Cuban-heel backseam stockings, binaural stereo fabric rubbing acoustics, and 4K darkroom editorial camera rigs.</p>
+              <button type="button" class="try-preset link-like" data-preset="noir">Preview Noir Mood ↑</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="guide-band collab-band" aria-labelledby="h-collab">
+          <p class="band-kicker">05 · BRAND PARTNERSHIPS, OPEN SOURCE &amp; SUPPORT</p>
+          <h2 id="h-collab">Hosiery &amp; Apparel Brand Collaborations, Open-Source Attribution &amp; Coffee Support</h2>
+          <div class="dual-cards">
+            <div class="info-card">
+              <h3>For Hosiery, Tights &amp; Skirt Brands</h3>
+              <p>Showcase real denier transparency, bespoke lace patterns, and signature pleated fabrics in interactive 3D directly on your campaign page or co-branded inside SNAGGED.</p>
+              <p class="inline-email">Contact: <a href="mailto:linghuavip@gmail.com">linghuavip@gmail.com</a></p>
+              <button type="button" class="btn-solid" id="guideOpenCollabBtn">Open Collaboration Form &amp; Coffee QR</button>
+            </div>
+            <div class="info-card">
+              <h3>Open Source &amp; Upstream Inspiration</h3>
+              <p>SNAGGED is open-sourced under the <strong>MIT License</strong> at <a href="https://github.com/linghuaart/snagged" target="_blank" rel="noopener noreferrer">github.com/linghuaart/snagged</a>. The concept was inspired by <strong>play.liyue.io/filament/</strong>; every line of 3D geometry, GLSL shaders, skeletal recoil physics, UI, and procedural audio synthesis in SNAGGED was cleanly re-engineered from scratch.</p>
+              <a class="btn-outline inline-btn" href="https://github.com/linghuaart/snagged" target="_blank" rel="noopener noreferrer">Inspect Source &amp; Credits on GitHub →</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="guide-band" aria-labelledby="h-faq">
+          <p class="band-kicker">06 · FREQUENTLY ASKED QUESTIONS</p>
+          <h2 id="h-faq">Questions About SNAGGED</h2>
+          <div class="faq-list">
+            <details open>
+              <summary>What is SNAGGED and how does the 3D hosiery physics work?</summary>
+              <p>SNAGGED is an open-source Three.js WebGL interactive studio simulating real-time sheer tights, glossy black nylon, French garter stockings, and pleated wool skirts. Pinching and dragging applies viscoelastic stretch springs, articulated knee-bend recoil, anisotropic silk highlights, and directional ladder-run tears at 60 FPS directly in your browser.</p>
+            </details>
+            <details>
+              <summary>What is the visual difference between 8D, 15D, 20D, 40D, and 60D sheer tights?</summary>
+              <p>Denier (D) measures yarn linear mass in grams per 9,000 meters. 8D–15D creates ultra-sheer liquid-gloss transparency showing warm skin undertones; 20D–30D gives classic everyday sheer shading with high silhouette contrast; 40D–60D transitions into semi-opaque velvet coverage with noticeably higher snag resistance.</p>
+            </details>
+            <details>
+              <summary>How do I zoom in or scroll down to read the Denier Atlas?</summary>
+              <p>Regular mouse-wheel scrolling glides smoothly down from the 3D stage to the Denier Atlas and technical reference guide below. To magnify details up to 8× on the 3D canvas, pinch on a trackpad, hold Ctrl or Cmd while scrolling, use the + / − keys, or adjust the zoom slider in Settings.</p>
+            </details>
+            <details>
+              <summary>Does SNAGGED upload any personal data, camera feed, or screenshots?</summary>
+              <p>No. Every WebGL frame, physics step, procedural foley audio sample, and 4:5 or 9:16 PNG share card is computed 100% locally on your device with zero uploads and no login required.</p>
+            </details>
+            <details>
+              <summary>Is SNAGGED open source, and what inspired the project?</summary>
+              <p>Yes. SNAGGED is published under the MIT License on GitHub (<a href="https://github.com/linghuaart/snagged" target="_blank" rel="noopener noreferrer">github.com/linghuaart/snagged</a>). It was conceptually inspired by play.liyue.io/filament/ and rewritten cleanly from scratch with articulated leg skeletal physics, four sculpted leg presets, three standing poses, French garter hardware, liquid-gloss shaders, procedural MIT audio synthesis, and multi-market localization.</p>
+            </details>
+            <details>
+              <summary>Why is there an 18+ notice in the menu?</summary>
+              <p>SNAGGED contains no explicit nudity or pornography, but because its editorial textile showcase features sheer hosiery, lace briefs, and French garter belts styled in sensual studio lighting, it is intended strictly for audiences aged 18 and older.</p>
+            </details>
+            <details>
+              <summary>How can hosiery or fashion skirt brands collaborate with SNAGGED?</summary>
+              <p>Legwear, sheer tights, pleated skirt, and accessory brands can email <a href="mailto:linghuavip@gmail.com">linghuavip@gmail.com</a> or use the Brand Collaboration form in the top-right menu to commission custom 3D denier lookbooks, signature fabric weaves, or co-branded interactive try-on pages.</p>
+            </details>
+            <details>
+              <summary>Can I share my exact stocking, denier, skirt, and lighting configuration?</summary>
+              <p>Yes. Open the top-right Studio Menu and select Share Look &amp; Card to copy a deep-link URL encoding your exact hosiery weave, denier, skirt, garter mode, leg silhouette, pose, and lighting mood, or export a 1080×1350 (4:5) or 1080×1920 (9:16) editorial PNG card.</p>
+            </details>
+          </div>
+        </section>
+
+        <footer class="guide-footer">
+          <div class="footer-brand">
+            <img src="./assets/snagged-mark.png" alt="" width="24" height="24" loading="lazy">
+            <strong>SNAGGED</strong>
+            <span>· Open-Source 3D Hosiery &amp; Fabric Physics Studio</span>
+          </div>
+          <nav class="footer-links" aria-label="Footer">
+            <a href="#stage">Back to 3D Studio ↑</a>
+            <a href="https://github.com/linghuaart/snagged" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="mailto:linghuavip@gmail.com">linghuavip@gmail.com</a>
+            <button type="button" class="footer-btn" id="footerCollabBtn">Brand Collab &amp; Coffee</button>
+            <button type="button" class="footer-btn" id="footerAdultBtn">18+ Notice</button>
+          </nav>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

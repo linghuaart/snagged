@@ -1,0 +1,16 @@
+{
+  "name": "snagged",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SNAGGED — Interactive 3D sheer tights, hosiery tension, snagging & pleated skirt physics studio",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build-dist.mjs",
+    "gen:audio": "node scripts/generate-audio.mjs"
+  },
+  "dependencies": {
+    "three": "0.174.0"
+  }
+}
