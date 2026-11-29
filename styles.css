@@ -387,40 +387,6 @@ button:active {
   transform: translateY(1px);
 }
 
-/* Subtle bottom-center scroll cue into SSR SEO Monograph */
-.scroll-cue {
-  position: absolute;
-  left: 50%;
-  bottom: max(28px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 13px;
-  border-radius: 99px;
-  background: rgba(20, 32, 37, 0.56);
-  border: 1px solid rgba(235, 228, 220, 0.22);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: rgba(244, 240, 234, 0.86);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  pointer-events: auto;
-  transition: background 0.18s, color 0.18s, transform 0.18s;
-}
-
-.scroll-cue svg {
-  width: 14px;
-  height: 14px;
-}
-
-.scroll-cue:hover {
-  background: rgba(26, 40, 46, 0.84);
-  color: #fff;
-  transform: translate(-50%, 2px);
-}
-
 .dock {
   bottom: max(24px, env(safe-area-inset-bottom));
   align-items: flex-end;
@@ -1097,7 +1063,6 @@ dialog h2 { font-size: 19px; margin: 0 0 8px; }
 .immersive .studio-nav,
 .immersive .dock,
 .immersive .grab-hint,
-.immersive .scroll-cue,
 .immersive .stage-toast {
   display: none;
 }
@@ -1437,7 +1402,6 @@ dialog h2 { font-size: 19px; margin: 0 0 8px; }
   .brand-mark { width: 28px; height: 28px; }
   .brand-wordmark { height: 15px; }
   .dock { bottom: max(16px, env(safe-area-inset-bottom)); }
-  .scroll-cue { display: none; }
   .round { width: 40px; height: 40px; }
   .tools { gap: 5px; }
   #materials { gap: 7px; padding: 6px 8px; }

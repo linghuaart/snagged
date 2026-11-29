@@ -417,7 +417,6 @@ function applyLocale(locale, persist = true) {
   setText('#menuGithubText', d.menuGithub);
   setText('#menuCollabText', d.menuCollab);
   setText('#menuAdultText', d.menuAdult);
-  setText('#scrollCueText', d.scrollCue);
 
   langPillBtns.forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.lang === locale));
