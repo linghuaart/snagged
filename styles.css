@@ -10,7 +10,7 @@
   --glass: #203334a6;
   --crimson: #a8324c;
   --space: clamp(16px, 3vw, 48px);
-  font-family: "DM Sans", "PingFang SC", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif;
   color: var(--ink);
   scroll-behavior: smooth;
 }
@@ -246,7 +246,7 @@ svg:not(.symbols) {
 }
 
 .menu-heading {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(235, 224, 216, 0.58);
@@ -262,7 +262,7 @@ svg:not(.symbols) {
 .menu-lang-pills button {
   height: 28px;
   border-radius: 7px;
-  font-size: 11px;
+  font-size: 12px;
   color: rgba(242, 235, 228, 0.78);
   background: rgba(255, 255, 255, 0.07);
   transition: background 0.15s, color 0.15s;
@@ -336,7 +336,7 @@ svg:not(.symbols) {
 .badge-18 {
   margin-left: auto;
   font-style: normal;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   padding: 2px 6px;
@@ -403,7 +403,7 @@ button:active {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: rgba(244, 240, 234, 0.86);
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-decoration: none;
   pointer-events: auto;
@@ -437,7 +437,7 @@ button:active {
 #materials b { display: block; }
 
 #materials small {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.3;
   color: #d2ddd6;
   letter-spacing: 0.14em;
@@ -704,7 +704,7 @@ dialog::backdrop { background: #152c324a; }
 }
 
 .btn-outline:hover { background: #e8ece1; }
-.btn-outline.sm { min-height: 30px; padding: 4px 10px; font-size: 11.5px; }
+.btn-outline.sm { min-height: 30px; padding: 4px 10px; font-size: 12px; }
 
 .email-strip {
   display: flex;
@@ -719,7 +719,7 @@ dialog::backdrop { background: #152c324a; }
 
 .email-strip small {
   display: block;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -960,7 +960,7 @@ dialog h2 { font-size: 19px; margin: 0 0 8px; }
 .leg-card svg { width: 34px; height: 46px; flex-shrink: 0; fill: none; stroke: #344a3f; stroke-width: 2.2; stroke-linecap: round; }
 .leg-card div { display: flex; flex-direction: column; gap: 2px; }
 .leg-card b { font-size: 13px; font-weight: 600; color: #1f2b25; }
-.leg-card small { font-size: 11px; color: var(--muted); line-height: 1.35; }
+.leg-card small { font-size: 12px; color: var(--muted); line-height: 1.35; }
 .leg-card i {
   margin-left: auto;
   width: 20px;
@@ -1018,7 +1018,7 @@ dialog h2 { font-size: 19px; margin: 0 0 8px; }
 #zoom[aria-expanded="true"] { background: #eff0e5; color: #304039; }
 
 .panel-section { border-top: 1px solid var(--line); margin-top: 9px; padding-top: 8px; }
-.section-label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.section-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
 .view-pills, .mood-pills { display: grid; gap: 4px; }
 .view-pills { grid-template-columns: repeat(4, 1fr); }
 .mood-pills { grid-template-columns: repeat(3, 1fr); }
@@ -1026,7 +1026,7 @@ dialog h2 { font-size: 19px; margin: 0 0 8px; }
 .view-pills button, .mood-pills button {
   height: 28px;
   border-radius: 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
   background: #e3e6dc;
   display: inline-flex;
@@ -1057,7 +1057,7 @@ dialog h2 { font-size: 19px; margin: 0 0 8px; }
   grid-template-columns: 1fr 1fr;
   gap: 3px;
 }
-.inspect-options legend { font-size: 11px; color: var(--muted); padding-right: 8px; }
+.inspect-options legend { font-size: 12px; color: var(--muted); padding-right: 8px; }
 .inspect-options label { display: flex; gap: 4px; align-items: center; min-height: 30px; font-size: 12px; cursor: pointer; }
 .inspect-options input { accent-color: #476552; }
 
@@ -1085,7 +1085,7 @@ dialog h2 { font-size: 19px; margin: 0 0 8px; }
   backdrop-filter: none;
 }
 .preferences button:hover, .preferences #musicToggle:hover { background: #e5e8de; }
-.preferences #musicToggle::after { content: attr(data-off); margin-left: auto; color: var(--muted); font-size: 11.5px; }
+.preferences #musicToggle::after { content: attr(data-off); margin-left: auto; color: var(--muted); font-size: 12px; }
 .preferences #musicToggle[aria-pressed="true"] { background: #e3e7dc; color: var(--ink); }
 .preferences #musicToggle[aria-pressed="true"]::after { content: attr(data-on); color: #476552; font-weight: 600; }
 
@@ -1172,7 +1172,7 @@ dialog h2 { font-size: 19px; margin: 0 0 8px; }
 .guide-kicker,
 .band-kicker {
   margin: 0 0 10px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
   color: #8b2840;
@@ -1259,7 +1259,7 @@ dialog h2 { font-size: 19px; margin: 0 0 8px; }
 
 .snagged-guide th {
   padding: 12px 14px;
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   background: #ecece3;
@@ -1322,7 +1322,7 @@ dialog h2 { font-size: 19px; margin: 0 0 8px; }
 }
 
 .p-tag {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: #8b2840;
