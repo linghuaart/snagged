@@ -173,7 +173,8 @@ try {
 }
 renderer.setClearColor(0x000000, 0);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const isCoarsePointer = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1.75 : 2));
 
 const scene = new THREE.Scene();
 const camera = new THREE.OrthographicCamera(-2, 2, HALF_H, -HALF_H, 0.03, 25);
@@ -338,7 +339,12 @@ function currentSpecSummary() {
 }
 
 function buildLookUrl() {
-  const base = `${window.location.origin}${window.location.pathname}`;
+  const isLocalOrPreview =
+    /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname) ||
+    window.location.pathname.startsWith('/_preview/');
+  const base = isLocalOrPreview
+    ? `https://${CANONICAL_HOST}/`
+    : `${window.location.origin}${window.location.pathname}`;
   const q = new URLSearchParams({
     c: String(state.fabric.color),
     d: String(state.fabric.denier),
@@ -352,7 +358,9 @@ function buildLookUrl() {
   return `${base}?${q.toString()}`;
 }
 
+let swatchesRendered = false;
 function refreshSwatches() {
+  swatchesRendered = true;
   stockingSwatches.forEach((btn) => {
     const idx = Number(btn.dataset.color);
     renderStockingSwatch(btn.querySelector('canvas'), idx, wardrobe, state.fabric.denier);
@@ -997,12 +1005,35 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeAllCoffeePopovers();
 });
 
+let pendingShareBlob = null;
+let pendingShareFile = null;
+
+function prepareShareImageAsync() {
+  pendingShareBlob = null;
+  pendingShareFile = null;
+  try {
+    const out = renderCompositeCanvas('4:5', shareWatermarkToggle.checked);
+    out.toBlob((blob) => {
+      if (!blob) return;
+      pendingShareBlob = blob;
+      try {
+        pendingShareFile = new File([blob], `snagged-${state.fabric.denier}D.png`, { type: 'image/png' });
+      } catch (_) {
+        pendingShareFile = null;
+      }
+    }, 'image/png');
+  } catch (_) {}
+}
+
 function openShareModal() {
   closeStudioMenu();
   if (shareSpecPreview) shareSpecPreview.textContent = currentSpecSummary();
   if (nativeShareBtn) nativeShareBtn.hidden = !navigator.share;
   if (!shareDialog.open) shareDialog.showModal();
+  prepareShareImageAsync();
 }
+
+shareWatermarkToggle.addEventListener('change', prepareShareImageAsync);
 
 quickShareBtn.addEventListener('click', openShareModal);
 openShareBtn.addEventListener('click', openShareModal);
@@ -1076,6 +1107,12 @@ nativeShareBtn.addEventListener('click', async () => {
   const url = buildLookUrl();
   const text = dict().shareText(currentSpecSummary());
   try {
+    if (pendingShareFile && navigator.canShare && navigator.canShare({ files: [pendingShareFile] })) {
+      await navigator.share({ title: 'SNAGGED', text: `${text}\n${url}`, files: [pendingShareFile] });
+      showToast(dict().toastSharedWithImage);
+      trackEvent('share', { via: 'native_image' });
+      return;
+    }
     await navigator.share({ title: 'SNAGGED', text, url });
     trackEvent('share', { via: 'native' });
   } catch (_) {}
@@ -1084,12 +1121,52 @@ nativeShareBtn.addEventListener('click', async () => {
 shareXBtn.addEventListener('click', () => {
   const url = buildLookUrl();
   const text = dict().shareText(currentSpecSummary());
+  const d = dict();
+
+  // Mobile (iOS Safari / Android Chrome): hand real 3D lookbook PNG + text directly to system/X share sheet!
+  if (
+    isCoarsePointer &&
+    pendingShareFile &&
+    typeof navigator.share === 'function' &&
+    typeof navigator.canShare === 'function' &&
+    navigator.canShare({ files: [pendingShareFile] })
+  ) {
+    navigator
+      .share({ title: 'SNAGGED', text: `${text}\n${url}`, files: [pendingShareFile] })
+      .then(() => {
+        showToast(d.toastSharedWithImage);
+        trackEvent('share', { via: 'x_mobile_file' });
+      })
+      .catch(() => {});
+    return;
+  }
+
+  // Desktop: copy current 3D 4:5 PNG directly to system clipboard + synchronously open X composer (0 popup blocks!)
+  let copiedPromise = null;
+  if (typeof ClipboardItem !== 'undefined' && navigator.clipboard && navigator.clipboard.write) {
+    const blobPromise = pendingShareBlob
+      ? Promise.resolve(pendingShareBlob)
+      : new Promise((resolve) => {
+          const out = renderCompositeCanvas('4:5', shareWatermarkToggle.checked);
+          out.toBlob((b) => resolve(b), 'image/png');
+        });
+    try {
+      copiedPromise = navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
+    } catch (_) {}
+  }
+
   window.open(
     `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
     '_blank',
     'noopener,noreferrer'
   );
-  trackEvent('share', { via: 'x' });
+
+  if (copiedPromise) {
+    copiedPromise
+      .then(() => showToast(d.toastXImageCopied))
+      .catch(() => {});
+  }
+  trackEvent('share', { via: 'x_with_clipboard_img' });
 });
 
 shareRedditBtn.addEventListener('click', () => {
@@ -1160,6 +1237,7 @@ document.querySelectorAll('[data-preset]').forEach((btn) => {
 
 // Material Panel Dialog
 materialsBtn.addEventListener('click', () => {
+  if (!swatchesRendered) refreshSwatches();
   if (materialPanel.open) {
     materialPanel.close();
   } else {
@@ -1347,7 +1425,12 @@ function hydrateInitialState() {
   stockings.applyFabricStyle();
   setStudioMood(state.mood, false);
   applyLocale(state.locale, false);
-  refreshSwatches();
+  // Paint only the visible dock chip immediately; defer 13 hidden panel swatches to idle for faster Frame 1!
+  renderStockingSwatch(materialChipCanvas, state.fabric.color, wardrobe, state.fabric.denier);
+  const scheduleIdle = window.requestIdleCallback || ((fn) => window.setTimeout(fn, 180));
+  scheduleIdle(() => {
+    if (!swatchesRendered) refreshSwatches();
+  });
   updateActiveFabricLabel();
   syncRangeFill(denierInput);
   syncRangeFill(elasticInput);
@@ -1375,30 +1458,35 @@ window.addEventListener('resize', handleResize);
 handleResize();
 hydrateInitialState();
 
-// Continuous ambient music loop on entry (with first-gesture WebAudio unlock fallback)
-async function tryAutoStartMusic() {
-  if (audio.isMusicPlaying() || audio.isMusicUserMuted()) return;
-  const started = await audio.startMusicLoop(true);
-  if (started) {
-    syncMusicButtons(true);
-    detachAutoMusicListeners();
-  }
-}
-
+// Mobile-safe synchronous first-gesture audio unlock + background foley prefetch
 function onFirstUserGesture() {
-  tryAutoStartMusic();
+  audio.unlockFromGesture(true);
+  window.setTimeout(() => {
+    if (audio.isMusicPlaying()) {
+      syncMusicButtons(true);
+      detachAutoMusicListeners();
+    }
+  }, 120);
 }
 
 function detachAutoMusicListeners() {
   window.removeEventListener('pointerdown', onFirstUserGesture, true);
   window.removeEventListener('touchstart', onFirstUserGesture, true);
+  window.removeEventListener('touchend', onFirstUserGesture, true);
+  window.removeEventListener('click', onFirstUserGesture, true);
   window.removeEventListener('keydown', onFirstUserGesture, true);
 }
 
 window.addEventListener('pointerdown', onFirstUserGesture, { capture: true, passive: true });
 window.addEventListener('touchstart', onFirstUserGesture, { capture: true, passive: true });
+window.addEventListener('touchend', onFirstUserGesture, { capture: true, passive: true });
+window.addEventListener('click', onFirstUserGesture, { capture: true, passive: true });
 window.addEventListener('keydown', onFirstUserGesture, { capture: true, passive: true });
-tryAutoStartMusic();
+
+// Pre-fetch the 5 tiny foley WAVs (~216 KB) after Frame 1 so first drag plays sound instantaneously!
+window.setTimeout(() => {
+  if (audio.prefetchFoley) audio.prefetchFoley();
+}, 260);
 
 // Pause WebGL render loop cleanly when user scrolls past the 3D stage into the below-the-fold guide
 let stageInView = true;
@@ -1596,6 +1684,7 @@ function animate(ms) {
 
   stockings.renderYarnShadows(bodyGroup.matrixWorld);
   renderer.render(scene, camera);
+  if (!stageEl.classList.contains('is-ready')) stageEl.classList.add('is-ready');
 }
 
 requestAnimationFrame(animate);

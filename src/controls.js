@@ -24,15 +24,55 @@ export function createInteractionController({
   const planeHit = new THREE.Vector3();
   const prevWorldPos = new THREE.Vector3();
 
-  // Active interaction mode: 'none' | 'orbit' | 'pan' | 'stocking' | 'skirt' | 'pinch'
+  // Active interaction mode: 'none' | 'orbit' | 'pan' | 'stocking' | 'skirt' | 'pinch' | 'touch-bg-pending' | 'scroll'
   let mode = 'none';
   let primaryPointerId = null;
   const activePointers = new Map();
   let lastPointerX = 0;
   let lastPointerY = 0;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let lastMoveTime = 0;
+  let scrollVelY = 0;
+  let scrollMomentumRaf = 0;
   let pinchPrevDist = 0;
   let pinchPrevMidX = 0;
   let pinchPrevMidY = 0;
+
+  function cancelScrollMomentum() {
+    if (scrollMomentumRaf) {
+      cancelAnimationFrame(scrollMomentumRaf);
+      scrollMomentumRaf = 0;
+    }
+    scrollVelY = 0;
+  }
+
+  function startScrollMomentum(initialVelPxPerMs) {
+    cancelScrollMomentum();
+    let v = THREE.MathUtils.clamp(initialVelPxPerMs, -2.8, 2.8);
+    if (Math.abs(v) < 0.14) return;
+    let prevTs = performance.now();
+    const step = (now) => {
+      const dt = Math.min(34, Math.max(4, now - prevTs));
+      prevTs = now;
+      window.scrollBy({ top: -v * dt, behavior: 'instant' });
+      v *= Math.pow(0.92, dt / 16);
+      if (Math.abs(v) > 0.06) {
+        scrollMomentumRaf = requestAnimationFrame(step);
+      } else {
+        scrollMomentumRaf = 0;
+      }
+    };
+    scrollMomentumRaf = requestAnimationFrame(step);
+  }
+
+  function isStageViewLocked() {
+    const stageEl = canvas.parentElement;
+    return (
+      !!document.fullscreenElement ||
+      !!(stageEl && (stageEl.classList.contains('immersive') || stageEl.classList.contains('expand-fallback')))
+    );
+  }
 
   // Keyboard stretch mode
   let spaceGrabActive = false;
@@ -169,7 +209,9 @@ export function createInteractionController({
 
   // Pointer Events
   canvas.addEventListener('pointerdown', (e) => {
-    audio.unlock();
+    cancelScrollMomentum();
+    if (audio.unlockFromGesture) audio.unlockFromGesture(true);
+    else audio.unlock();
     canvas.classList.add('pointer-focus');
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
@@ -194,6 +236,10 @@ export function createInteractionController({
     primaryPointerId = e.pointerId;
     lastPointerX = e.clientX;
     lastPointerY = e.clientY;
+    touchStartX = e.clientX;
+    touchStartY = e.clientY;
+    lastMoveTime = performance.now();
+    scrollVelY = 0;
     try {
       canvas.setPointerCapture(e.pointerId);
     } catch (_) {}
@@ -213,10 +259,14 @@ export function createInteractionController({
       return;
     }
 
-    // Primary button: try grabbing stocking or skirt first; else orbit on background
+    // Primary button: try grabbing stocking or skirt first; on touch background, detect vertical scroll vs horizontal orbit!
     if (!startStockingOrSkirtGrab(e.clientX, e.clientY)) {
-      mode = 'orbit';
-      canvas.classList.add('grabbing');
+      if (e.pointerType === 'touch' && !isStageViewLocked() && state.zoom <= 1.05) {
+        mode = 'touch-bg-pending';
+      } else {
+        mode = 'orbit';
+        canvas.classList.add('grabbing');
+      }
     }
   });
 
@@ -292,10 +342,34 @@ export function createInteractionController({
 
     if (e.pointerId !== primaryPointerId) return;
 
+    const nowMs = performance.now();
     const dx = e.clientX - lastPointerX;
     const dy = e.clientY - lastPointerY;
+    const moveDt = Math.max(4, nowMs - lastMoveTime);
     lastPointerX = e.clientX;
     lastPointerY = e.clientY;
+    lastMoveTime = nowMs;
+
+    if (mode === 'touch-bg-pending') {
+      const totalDx = e.clientX - touchStartX;
+      const totalDy = e.clientY - touchStartY;
+      if (Math.hypot(totalDx, totalDy) < 6) return;
+      if (Math.abs(totalDy) > Math.abs(totalDx) * 1.05) {
+        mode = 'scroll';
+        window.scrollBy({ top: -totalDy, behavior: 'instant' });
+        scrollVelY = totalDy / Math.max(12, moveDt);
+        return;
+      }
+      mode = 'orbit';
+      canvas.classList.add('grabbing');
+    }
+
+    if (mode === 'scroll') {
+      window.scrollBy({ top: -dy, behavior: 'instant' });
+      const instVel = dy / moveDt;
+      scrollVelY = scrollVelY * 0.55 + instVel * 0.45;
+      return;
+    }
 
     if (mode === 'orbit') {
       state.targetYaw += dx * 0.0085;
@@ -344,7 +418,9 @@ export function createInteractionController({
     }
     if (e.pointerId !== primaryPointerId) return;
 
-    if (mode === 'stocking') {
+    if (mode === 'scroll') {
+      startScrollMomentum(scrollVelY);
+    } else if (mode === 'stocking') {
       if (!stockings.grab.pinned) {
         audio.playRelease(stockings.grab.tension, 0.55);
         stockings.releaseGrab();

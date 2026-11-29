@@ -137,6 +137,12 @@ svg:not(.symbols) {
   touch-action: none;
   cursor: grab;
   outline-offset: -4px;
+  opacity: 0;
+  transition: opacity 0.28s ease-out;
+}
+
+.stage.is-ready #scene {
+  opacity: 1;
 }
 
 #scene.orbit-hover { cursor: ew-resize; }
