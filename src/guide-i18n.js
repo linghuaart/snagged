@@ -681,12 +681,12 @@ function captureEnglishSnapshot(root) {
       ? {
           tagline: q('.footer-brand span', footer)?.textContent || '',
           backTop: q('a[href="#stage"]', footer)?.textContent || '',
-          collab: (q('#footerCollabBtn, a[href="/collaborate"]', footer)?.textContent || ''),
+          collab: (q('#footerCollabBtn, a[href$="/collaborate"]', footer)?.textContent || ''),
           coffee: q('#footerCoffeeTrigger', footer)?.textContent || '',
-          adult: (q('#footerAdultBtn, a[href="/18-plus"]', footer)?.textContent || ''),
+          adult: (q('#footerAdultBtn, a[href$="/18-plus"]', footer)?.textContent || ''),
           github: q('a[href*="github.com"]', footer)?.textContent || '',
-          privacy: q('a[href="/privacy"]', footer)?.textContent || '',
-          terms: q('a[href="/terms"]', footer)?.textContent || '',
+          privacy: q('a[href$="/privacy"]', footer)?.textContent || '',
+          terms: q('a[href$="/terms"]', footer)?.textContent || '',
         }
       : null,
   };
@@ -844,17 +844,17 @@ export function applyGuideLocale(locale) {
     if (tag) tag.textContent = g.footer.tagline;
     const backTop = q('a[href="#stage"]', footer);
     if (backTop && g.footer.backTop) backTop.textContent = g.footer.backTop;
-    const collabEl = q('#footerCollabBtn, a[href="/collaborate"]', footer);
+    const collabEl = q('#footerCollabBtn, a[href$="/collaborate"]', footer);
     if (collabEl && g.footer.collab) collabEl.textContent = g.footer.collab;
     const coffeeEl = q('#footerCoffeeTrigger', footer);
     if (coffeeEl && g.footer.coffee) coffeeEl.textContent = g.footer.coffee;
-    const adultEl = q('#footerAdultBtn, a[href="/18-plus"]', footer);
+    const adultEl = q('#footerAdultBtn, a[href$="/18-plus"]', footer);
     if (adultEl && g.footer.adult) adultEl.textContent = g.footer.adult;
     const ghEl = q('a[href*="github.com"]', footer);
     if (ghEl && g.footer.github) ghEl.textContent = g.footer.github;
-    const privEl = q('a[href="/privacy"]', footer);
+    const privEl = q('a[href$="/privacy"]', footer);
     if (privEl && g.footer.privacy) privEl.textContent = g.footer.privacy;
-    const termsEl = q('a[href="/terms"]', footer);
+    const termsEl = q('a[href$="/terms"]', footer);
     if (termsEl && g.footer.terms) termsEl.textContent = g.footer.terms;
   }
 }
