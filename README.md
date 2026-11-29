@@ -30,9 +30,9 @@
   - Ink Black, Pearl Ivory, Fine Fishnet, White Floral Lace, Caramel Sheer, Sheer Pinstripe, Liquid Gloss Black (dual-lobe anisotropic specular), and Burgundy Wine.
   - Switch between Seamless Sheer Tights, Satin Stay-Up (with soft-tissue compression groove), and 4-Strap French Garter Belt with metallic clasps.
   - 5 pleated wool & cotton skirt styles with ambient breeze harmonics and restrained localized pleat lifting.
-- **100% Procedural MIT-Licensed Audio Engine (`scripts/generate-audio.mjs`, `src/audio.js`)**
-  - All 5 three-take cloth foley WAV files (`nylon.wav`, `heavy.wav`, `cotton.wav`, `snap.wav`, `rip.wav`) and the seamless late-night ambient jazz loop (`night-blues.mp3`) are synthesized mathematically from scratch via JavaScript DSP + FFmpeg mastering—zero third-party recordings.
-  - Includes pre-tear low-pass breath filter sweeps (`20 kHz → 1.15 kHz`) releasing crisply on rupture.
+- **Discrete 3-Take Acoustic Cloth ASMR & Pre-Tear Breath Sweep (`src/audio.js`)**
+  - Travel-triggered non-repeating 3-take foley strokes (`nylon.wav`, `heavy.wav`, `cotton.wav`, `snap.wav`, `rip.wav`) + seamless looping late-night jazz (`night-blues.mp3`), enhanced with a pre-tear low-pass breath sweep (`20 kHz → 1.15 kHz`) that snaps open on rupture.
+  - Also includes [`scripts/generate-audio.mjs`](./scripts/generate-audio.mjs), a 100% procedural MIT audio generator for commercial forks or self-hosters who want fully synthesized replacement audio.
 - **Viral Sharing & Multi-Market Localization (`src/i18n.js`)**
   - Deep-link outfit encoding (`?c=&d=&s=&a=&l=&p=&m=&lang=`), local `1080×1350` (4:5) & `1080×1920` (9:16) lookbook PNG card export, and native `EN / 中文 / 日本語 / 한국어` UI + market presets (`?market=global|jp|kr|cn`).
 
@@ -46,9 +46,9 @@ We believe strongly in transparent open-source ethics and clear intellectual pro
    - SNAGGED was inspired by the remarkable interactive WebGL study **[Filament (`https://play.liyue.io/filament/`)](https://play.liyue.io/filament/)**. Seeing how thoughtfully Filament paired restrained editorial studio aesthetics with tactile hosiery-stretching and skirt-lifting interactions motivated us to study real-time cloth simulation, Fresnel sheer-fabric shading, and discrete cloth foley design.
    - All credit for the original interactive concept and visual inspiration belongs strictly to the creators of **Filament (`play.liyue.io/filament/`)**. SNAGGED is an independent community open-source project and is **not affiliated with, endorsed by, or derived from any proprietary source code of `play.liyue.io`**.
 
-2. **Clean-Room Re-Engineering & Learning Methodology:**
-   - Every JavaScript module, GLSL vertex/fragment shader, procedural 3D anatomical mesh, skirt simulation, UI layout, and brand asset in this repository was **written independently from scratch** as a learning and architectural engineering exercise.
-   - **Zero copied source code, zero copied 3D models, and zero third-party audio recordings** from `play.liyue.io/filament/` are included in this repository. All audio files in [`audio/`](./audio) are generated deterministically by our own open-source synthesizer script ([`scripts/generate-audio.mjs`](./scripts/generate-audio.mjs)).
+2. **Clean-Room Code Re-Engineering & Non-Commercial Audio Attribution:**
+   - Every JavaScript module, GLSL vertex/fragment shader, procedural 3D anatomical mesh, skirt simulation, UI layout, and SNAGGED brand asset in this repository was **written independently from scratch** as a learning and architectural engineering exercise.
+   - **Audio Attribution (Non-Commercial Showcase):** For authentic tactile fidelity in this non-commercial showcase, the audio files currently in [`audio/`](./audio) (`nylon.wav`, `heavy.wav`, `cotton.wav`, `snap.wav`, `rip.wav`, `night-blues.mp3`) are sourced from and credited to **[Filament (`play.liyue.io/filament/`)](https://play.liyue.io/filament/)** and remain the property of their respective copyright holders. If you fork SNAGGED for commercial distribution—or if any rights holder requests removal—run `npm run gen:audio` ([`scripts/generate-audio.mjs`](./scripts/generate-audio.mjs)) to replace all audio files with 100% procedurally synthesized MIT audio, or contact `linghuavip@gmail.com`.
 
 3. **Major Original Additions in SNAGGED:**
    - Articulated per-leg hip/knee spring-damper kinematics and reflex recoil coupled into skirt pleats.
@@ -59,8 +59,9 @@ We believe strongly in transparent open-source ethics and clear intellectual pro
    - 4-language internationalization (`EN / ZH / JA / KO`), deep-link outfit sharing, 4:5 / 9:16 editorial PNG card export, and SSR SEO/GEO Denier Atlas architecture.
 
 4. **License:**
-   - All original code, shaders, scripts, procedurally generated audio, and SNAGGED branding artwork authored in this repository are licensed under the **[MIT License](./LICENSE)**.
+   - All original code, shaders, scripts (`scripts/generate-audio.mjs`), and SNAGGED branding artwork authored in this repository are licensed under the **[MIT License](./LICENSE)**.
    - Vendored runtime [`vendor/three/`](./vendor/three) contains minified builds of **[Three.js r174](https://github.com/mrdoob/three.js)** (Copyright © Three.js Authors, MIT License).
+   - The acoustic foley and music files in [`audio/`](./audio) are excluded from the MIT grant and credited solely to `play.liyue.io/filament/` for non-commercial showcase purposes.
 
 ---
 

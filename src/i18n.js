@@ -31,9 +31,9 @@ export const MARKET_PRESETS = {
 export const STRINGS = {
   en: {
     htmlLang: 'en',
-    title: 'SNAGGED — Interactive 3D Sheer Tights, Denier & Fabric Physics',
+    title: 'SNAGGED — Stretch & Rip 3D Sheer Tights, Garters & Skirt',
     description:
-      'Pinch, stretch, snag, and mend real-time 3D sheer tights, glossy black nylon, garter stockings, and pleated skirts in your browser. Zero uploads, open-source WebGL.',
+      'Pinch, stretch, and rip skin-tight 3D sheer tights, glossy black nylon, and French garter stockings. Lift the pleated skirt and hear every slow nylon ASMR.',
     stageAria: 'SNAGGED interactive 3D hosiery physics studio',
     canvasAria:
       'Drag stockings or pleated skirt, drag background to orbit 360 degrees, double-click background to reset. Pinch or Ctrl+scroll to zoom.',
@@ -193,9 +193,9 @@ export const STRINGS = {
 
   zh: {
     htmlLang: 'zh-CN',
-    title: 'SNAGGED — 实时 3D 丝袜织物张力、抽丝物理与丹尼尔图鉴',
+    title: 'SNAGGED — 3D 撕丝袜与掀裙子互动 · 水光油亮黑丝与法式吊袜带',
     description:
-      'SNAGGED 实时 3D 丝袜与百褶裙物理交互体验：捏拉张力、抽丝破裂、8D–60D 丹尼尔透肤对比、法式吊袜带与多腿型雕塑，开源免登录，100% 本地渲染。',
+      '指尖轻抚、拉扯并亲手撕开 3D 水光油亮黑丝、半透蕾丝与法式吊袜带，轻掀百褶短裙感受暗调光影、屈膝微颤与丝袜抽丝 ASMR。',
     stageAria: 'SNAGGED 3D 互动场景',
     canvasAria: '拖动丝袜或裙摆，滑动背景旋转，双击空白复位。双指捏合或 Ctrl+滚轮缩放。',
     webglError: '当前浏览器未能启动 3D 视窗。请启用硬件加速，再用 Chrome / Edge / Safari 打开此页。',
@@ -354,9 +354,9 @@ export const STRINGS = {
 
   ja: {
     htmlLang: 'ja',
-    title: 'SNAGGED — 3D 黒タイツ・デニール比較・伝線物理シミュレーター',
+    title: 'SNAGGED — 3D黒タイツ破り・スカートめくり・艶光沢ガーター体感',
     description:
-      '黒タイツ・シアーストッキング・ガーターベルト・プリーツスカートの張力と伝線をリアルタイム3D物理で体感。デニール比較表付き・オープンソース・登録不要。',
+      '艶やかな黒タイツ・シアーストッキング・ガーターベルトを指先で引き伸ばして伝線させる3D体感。プリーツスカートめくり・絶対領域・ASMR対応。',
     stageAria: 'SNAGGED インタラクティブ3Dステージ',
     canvasAria: 'タイツやスカートをドラッグ、背景ドラッグで360度回転、ダブルクリックでリセット。',
     webglError: 'このブラウザではWebGLを起動できません。ハードウェアアクセラレーションを有効にしてください。',
@@ -515,9 +515,9 @@ export const STRINGS = {
 
   ko: {
     htmlLang: 'ko',
-    title: 'SNAGGED — 실시간 3D 스타킹 피직스 & 데니아 가이드',
+    title: 'SNAGGED — 3D 물광 검스 찢기 · 가터벨트 & 플리츠 스커트 인터랙티브',
     description:
-      '실시간 3D 시어 스타킹, 유광 블랙 나일론, 가터벨트 및 플리츠 스커트의 장력과 올나감을 체험하는 오픈소스 웹GL 스튜디오.',
+      '손끝으로 물광 블랙 스타킹과 프렌치 가터벨트를 당겨 올을 나가게 하고, 플리츠 스커트를 살짝 들어 올리는 리얼 3D 스타킹 ASMR 체험.',
     stageAria: 'SNAGGED 인터랙티브 3D 스튜디오',
     canvasAria: '스타킹이나 스커트를 드래그하고, 배경을 드래그해 360도 회전, 더블클릭으로 초기화합니다.',
     webglError: '이 브라우저에서 WebGL을 시작할 수 없습니다. 하드웨어 가속을 켜고 다시 시도해 주세요.',
